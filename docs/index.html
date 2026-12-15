@@ -1,1 +1,104 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Desktop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="computer" id="computer">
+
+        <div class="desktop">
+
+            <button class="desktop-icon">
+                <img src="images/computer.gif" alt="Computer">
+                <span>My Computer</span>
+            </button>
+
+            <button class="desktop-icon">
+                <img src="images/documents.gif" alt="Documents">
+                <span>Documents</span>
+            </button>
+
+            <button class="desktop-icon">
+                <img src="images/recycle-bin.gif" alt="Recycle Bin">
+                <span>Recycle Bin</span>
+            </button>
+
+            <button class="desktop-icon">
+                <img src="images/network.gif" alt="Network">
+                <span>Network</span>
+            </button>
+
+        </div>
+
+        <div class="taskbar">
+            <button class="start-button">
+                <strong>▣ Start</strong>
+            </button>
+
+            <div class="clock" id="clock">Loading...</div>
+        </div>
+
+    </main>
+
+    <button class="fullscreen-button" onclick="toggleFullscreen()">
+        Fullscreen
+    </button>
+
+    <script>
+        function toggleFullscreen() {
+            const computer = document.getElementById("computer");
+
+            if (!document.fullscreenElement) {
+                computer.requestFullscreen();
+            } else {
+                document.exitFullscreen();
+            }
+        }
+
+        function updateClock() {
+            const now = new Date();
+            const targetYear = now.getFullYear() - 30;
+
+            const lastDay = new Date(
+                targetYear,
+                now.getMonth() + 1,
+                0
+            ).getDate();
+
+            const past = new Date(
+                targetYear,
+                now.getMonth(),
+                Math.min(now.getDate(), lastDay),
+                now.getHours(),
+                now.getMinutes(),
+                now.getSeconds()
+            );
+
+            const date = past.toLocaleDateString("en-US", {
+                weekday: "long",
+                month: "long",
+                day: "numeric",
+                year: "numeric"
+            });
+
+            const time = past.toLocaleTimeString("en-US", {
+                hour: "numeric",
+                minute: "2-digit"
+            });
+
+            document.getElementById("clock").textContent =
+                date + " | " + time;
+        }
+
+        updateClock();
+        setInterval(updateClock, 1000);
+    </script>
+
+</body>
+</html>
