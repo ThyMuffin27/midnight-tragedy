@@ -1,16 +1,14 @@
 
-/* ================================
-   MIDNIGHT TRAGEDY - WINDOWS 95
-   Main Stylesheet
-================================ */
+/* =================================
+   MIDNIGHT TRAGEDY
+   WINDOWS 95 CRT STYLESHEET
+================================= */
 
-/* Global settings */
 * {
     box-sizing: border-box;
 }
 
-html,
-body {
+html, body {
     width: 100%;
     height: 100%;
     margin: 0;
@@ -26,30 +24,40 @@ body {
     justify-content: center;
 }
 
-/* ================================
-   COMPUTER SCREEN
-================================ */
+/* =================================
+   COMPUTER
+================================= */
 
 .computer {
+    position: relative;
+
     width: min(95vw, 126.67vh, 960px);
     height: min(71.25vw, 95vh, 720px);
+
     aspect-ratio: 4 / 3;
 
     display: flex;
     flex-direction: column;
 
-    border: 4px solid #c0c0c0;
-    background: #008080;
+    border: 5px solid #999;
+    border-radius: 12px;
 
+    background: #222;
     overflow: hidden;
     flex-shrink: 0;
+
+    box-shadow:
+        0 0 15px black,
+        inset 0 0 12px black;
 }
 
-/* ================================
+/* =================================
    DESKTOP
-================================ */
+================================= */
 
 .desktop {
+    position: relative;
+
     flex: 1;
     min-height: 0;
 
@@ -65,11 +73,13 @@ body {
     align-content: start;
     gap: 5px;
     padding: 12px;
+
+    overflow: hidden;
 }
 
-/* ================================
+/* =================================
    DESKTOP ICONS
-================================ */
+================================= */
 
 .desktop-icon {
     width: 85px;
@@ -89,6 +99,9 @@ body {
 
     text-shadow: 1px 1px black;
     font-size: 12px;
+
+    position: relative;
+    z-index: 2;
 }
 
 .desktop-icon img {
@@ -106,9 +119,9 @@ body {
     outline: 1px dotted white;
 }
 
-/* ================================
+/* =================================
    TASKBAR
-================================ */
+================================= */
 
 .taskbar {
     height: 38px;
@@ -124,7 +137,6 @@ body {
     padding: 4px;
 }
 
-/* Start button */
 .start-button {
     height: 28px;
     padding: 2px 10px;
@@ -136,7 +148,6 @@ body {
     cursor: pointer;
 }
 
-/* Clock */
 .clock {
     background: #c0c0c0;
     border: 2px inset white;
@@ -145,23 +156,56 @@ body {
     font-size: 12px;
 }
 
-/* ================================
-   FULLSCREEN BUTTON
-================================ */
+/* =================================
+   CRT GLASS EFFECT
+================================= */
 
-.fullscreen-button {
-    position: fixed;
-    right: 10px;
-    bottom: 10px;
+/* Glass overlay over the entire display */
+.computer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
 
-    padding: 8px 18px;
-    cursor: pointer;
-    z-index: 100;
+    pointer-events: none;
+    z-index: 10;
+
+    border-radius: 10px;
+
+    background:
+        /* Dark curved edges */
+        radial-gradient(
+            ellipse at center,
+            transparent 45%,
+            rgba(0, 0, 0, 0.10) 70%,
+            rgba(0, 0, 0, 0.48) 100%
+        ),
+
+        /* Glass reflection */
+        linear-gradient(
+            125deg,
+            rgba(255, 255, 255, 0.16),
+            transparent 25%,
+            transparent 75%,
+            rgba(255, 255, 255, 0.04)
+        ),
+
+        /* CRT scanlines */
+        repeating-linear-gradient(
+            to bottom,
+            rgba(0, 0, 0, 0.035) 0px,
+            rgba(0, 0, 0, 0.035) 1px,
+            transparent 2px,
+            transparent 4px
+        );
+
+    box-shadow:
+        inset 0 0 35px rgba(0, 0, 0, 0.65),
+        inset 0 0 8px rgba(255, 255, 255, 0.25);
 }
 
-/* ================================
-   FULLSCREEN MODE
-================================ */
+/* =================================
+   FULLSCREEN SUPPORT
+================================= */
 
 .computer:fullscreen {
     width: 100vw;
@@ -170,6 +214,7 @@ body {
 
     aspect-ratio: auto;
     border: none;
+    border-radius: 0;
 
     background: black;
 
@@ -187,62 +232,4 @@ body {
     background-image: url("images/wallpaper.png");
     background-size: cover;
     background-position: center;
-}
-
-/* Hide fullscreen button while fullscreen */
-.computer:fullscreen .fullscreen-button {
-    display: none;
-}
-
-
-/* ================================
-   CRT MONITOR GLASS EFFECT
-================================ */
-
-.computer {
-    border-radius: 9px;
-    overflow: hidden;
-    background: #222;
-}
-
-.desktop {
-    position: relative;
-    overflow: hidden;
-    border-radius: 18px / 12px;
-}
-
-/* Curved glass reflection */
-.desktop::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-
-    pointer-events: none;
-    z-index: 5;
-
-    border-radius: 18px / 12px;
-
-    background:
-        radial-gradient(
-            ellipse at 50% 45%,
-            transparent 55%,
-            rgba(0, 0, 0, 0.12) 100%
-        ),
-        linear-gradient(
-            135deg,
-            rgba(255, 255, 255, 0.12),
-            transparent 35%,
-            transparent 75%,
-            rgba(0, 0, 0, 0.12)
-        );
-
-    box-shadow:
-        inset 0 0 25px rgba(0, 0, 0, 0.25),
-        inset 0 0 5px rgba(255, 255, 255, 0.25);
-}
-
-/* Keep desktop icons above the glass shading */
-.desktop-icon {
-    position: relative;
-    z-index: 6;
 }
