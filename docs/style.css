@@ -233,3 +233,16 @@ body {
     background-size: cover;
     background-position: center;
 }
+
+/* Fix black corners around CRT display */
+.computer {
+    border-radius: 0;
+}
+
+.desktop {
+    border-radius: 0;
+}
+
+.computer::after {
+    border-radius: 0;
+}
