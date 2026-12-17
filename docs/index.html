@@ -2,132 +2,146 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Midnight Tragedy</title>
-
-    <link rel="icon" type="image/gif" href=docs/images/7d79ec52.gif">
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Company Desktop</title>
+<link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <main class="computer" id="computer">
+<main class="computer" id="computer">
 
-        <div class="desktop">
+  <div class="desktop">
 
-            <button class="desktop-icon">
-                <img src="images/my-computer.gif" alt="My Computer">
-                <span>My Computer</span>
-            </button>
+    <button class="desktop-icon">
+      <img src="images/my-computer.gif" alt="My Computer">
+      <span>My Computer</span>
+    </button>
 
-            <button class="desktop-icon">
-                <img src="images/drawings.gif" alt="Ms Paint">
-                <span>Ms Paint</span>
-            </button>
+    <button class="desktop-icon">
+      <img src="images/drawings.gif" alt="Ms Paint">
+      <span>Ms Paint</span>
+    </button>
 
-            <button class="desktop-icon">
-                <img src="./images/trash.gif" alt="Recycle Bin">
-                <span>Recycle Bin</span>
-            </button>
+    <button class="desktop-icon">
+      <img src="images/trash.gif" alt="Recycle Bin">
+      <span>Recycle Bin</span>
+    </button>
 
-            <button class="desktop-icon">
-                <img src="images/Cd-rom.gif" alt="CD-ROM">
-                <span>Internetwork</span>
-            </button>
-            
-            <!-- Books -->
-            <button class="desktop-icon">
-                <img src="images/books.gif" alt="Books">
-                <span>Documents</span>
-            </button>
-            
-            <!-- Email -->
-            <button class="desktop-icon">
-                <img src="images/email.gif" alt="Email">
-                <span>Inbox</span>
-            </button>
-            
-            <!-- Games -->
-            <button class="desktop-icon">
-                <img src="images/games.gif" alt="Games">
-                <span>Games</span>
-            </button>
-            
-            <!-- Movie Player -->
-            <button class="desktop-icon">
-                <img src="images/movie-player.gif" alt="Movie Player">
-                <span>Movie Player</span>
-            </button>
-            
-            <!-- Music Player -->
-            <button class="desktop-icon">
-                <img src="images/music-player.gif" alt="Music Player">
-                <span>Music Player</span>
-            </button>
+    <button class="desktop-icon">
+      <img src="images/Cd-rom.gif" alt="CD-ROM">
+      <span>Internetwork</span>
+    </button>
 
-        </div>
+    <button class="desktop-icon">
+      <img src="images/books.gif" alt="Books">
+      <span>Documents</span>
+    </button>
 
-        <div class="taskbar">
-            <button class="start-button">
-                <strong>▣ Start</strong>
-            </button>
+    <button class="desktop-icon">
+      <img src="images/email.gif" alt="Email">
+      <span>Inbox</span>
+    </button>
 
-            <div class="clock" id="clock">Loading...</div>
-        </div>
+    <button class="desktop-icon">
+      <img src="images/games.gif" alt="Games">
+      <span>Games</span>
+    </button>
 
-    </main>
+    <button class="desktop-icon">
+      <img src="images/movie-player.gif" alt="Movie Player">
+      <span>Movie Player</span>
+    </button>
 
-    <script>
-        function toggleFullscreen() {
-            const computer = document.getElementById("computer");
+    <button class="desktop-icon">
+      <img src="images/music-player.gif" alt="Music Player">
+      <span>Music Player</span>
+    </button>
 
-            if (!document.fullscreenElement) {
-                computer.requestFullscreen();
-            } else {
-                document.exitFullscreen();
-            }
-        }
+  </div>
 
-        function updateClock() {
-            const now = new Date();
-            const targetYear = now.getFullYear() - 30;
+  <div class="taskbar">
+    <button class="start-button">
+      <strong>▣ Start</strong>
+    </button>
 
-            const lastDay = new Date(
-                targetYear,
-                now.getMonth() + 1,
-                0
-            ).getDate();
+    <div class="clock" id="clock">Loading...</div>
+  </div>
 
-            const past = new Date(
-                targetYear,
-                now.getMonth(),
-                Math.min(now.getDate(), lastDay),
-                now.getHours(),
-                now.getMinutes(),
-                now.getSeconds()
-            );
+  <!-- POPUP -->
+  <div class="popup-overlay" id="popupOverlay">
 
-            const date = past.toLocaleDateString("en-US", {
-                weekday: "long",
-                month: "long",
-                day: "numeric",
-                year: "numeric"
-            });
+    <div class="popup-window">
 
-            const time = past.toLocaleTimeString("en-US", {
-                hour: "numeric",
-                minute: "2-digit"
-            });
+      <img class="slice top-left" src="images/top%20left.png" alt="">
+      <img class="slice top" src="images/top.png" alt="">
+      <img class="slice top-right" src="images/top%20right.png" alt="">
 
-            document.getElementById("clock").textContent =
-                date + " | " + time;
-        }
+      <img class="slice left" src="images/left.png" alt="">
+      <img class="slice middle" src="images/middle.png" alt="">
+      <img class="slice right" src="images/right.png" alt="">
 
-        updateClock();
-        setInterval(updateClock, 1000);
-    </script>
+      <img class="slice bottom-left" src="images/bottom%20left.png" alt="">
+      <img class="slice bottom" src="images/bottom.png" alt="">
+      <img class="slice bottom-right" src="images/bottom%20right.png" alt="">
+
+      <div class="popup-content">
+        <p>PLACEHOLDER</p>
+        <button onclick="closePopup()">OK</button>
+      </div>
+
+    </div>
+
+  </div>
+
+</main>
+
+<script>
+
+function closePopup() {
+  document.getElementById("popupOverlay").style.display = "none";
+}
+
+function updateClock() {
+  const now = new Date();
+
+  const targetYear = now.getFullYear() - 30;
+  const lastDay = new Date(
+    targetYear,
+    now.getMonth() + 1,
+    0
+  ).getDate();
+
+  const past = new Date(
+    targetYear,
+    now.getMonth(),
+    Math.min(now.getDate(), lastDay),
+    now.getHours(),
+    now.getMinutes(),
+    now.getSeconds()
+  );
+
+  const date = past.toLocaleDateString("en-US", {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+    year: "numeric"
+  });
+
+  const time = past.toLocaleTimeString("en-US", {
+    hour: "numeric",
+    minute: "2-digit"
+  });
+
+  document.getElementById("clock").textContent =
+    date + " | " + time;
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+
+</script>
 
 </body>
 </html>
