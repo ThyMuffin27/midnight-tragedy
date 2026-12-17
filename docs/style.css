@@ -219,3 +219,20 @@ body {
   padding: 5px 22px;
   cursor: pointer;
 }
+
+.popup-content {
+  color: white;
+  text-shadow: 1px 1px black;
+}
+
+.popup-content p {
+  font-weight: bold;
+}
+
+.popup-content button {
+  color: black;
+  background: #c0c0c0;
+  border: 2px outset white;
+  padding: 5px 22px;
+  font-size: 12px;
+}
