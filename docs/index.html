@@ -12,6 +12,7 @@
 
 <main class="computer" id="computer">
 
+  <!-- DESKTOP -->
   <div class="desktop">
 
     <button class="desktop-icon">
@@ -60,49 +61,66 @@
     </button>
 
   </div>
-  
+
+  <!-- TASKBAR -->
   <div class="taskbar">
+
     <button class="start-button">
       <strong>▣ Start</strong>
     </button>
+
     <div class="clock" id="clock">Loading...</div>
+
   </div>
 
-  <!-- POPUP GOES HERE, OUTSIDE BOTH DIVS -->
+  <!-- POPUP -->
   <div class="popup-overlay" id="popupOverlay">
 
     <div class="popup-window">
 
-      <img class="slice top-left" src="images/top%20left.png">
-      <img class="slice top" src="images/top.png">
-      <img class="slice top-right" src="images/top%20right.png">
+      <!-- TOP ROW -->
+      <img class="slice top-left" src="images/top%20left.png" alt="">
+      <img class="slice top" src="images/top.png" alt="">
+      <img class="slice top-right" src="images/top%20right.png" alt="">
 
-      <img class="slice left" src="images/left.png">
-      <img class="slice middle" src="images/middle.png">
-      <img class="slice right" src="images/right.png">
+      <!-- MIDDLE ROW -->
+      <img class="slice left" src="images/left.png" alt="">
+      <img class="slice middle" src="images/middle.png" alt="">
+      <img class="slice right" src="images/right.png" alt="">
 
-      <img class="slice bottom-left" src="images/bottom%20left.png">
-      <img class="slice bottom" src="images/bottom.png">
-      <img class="slice bottom-right" src="images/bottom%20right.png">
+      <!-- BOTTOM ROW -->
+      <img class="slice bottom-left" src="images/bottom%20left.png" alt="">
+      <img class="slice bottom" src="images/bottom.png" alt="">
+      <img class="slice bottom-right" src="images/bottom%20right.png" alt="">
 
+      <!-- POPUP CONTENT -->
       <div class="popup-content">
+
         <p>PLACEHOLDER</p>
+
         <button onclick="closePopup()">OK</button>
+
       </div>
 
     </div>
+
   </div>
 
 </main>
+
+<!-- JAVASCRIPT -->
+<script>
 
 function closePopup() {
   document.getElementById("popupOverlay").style.display = "none";
 }
 
 function updateClock() {
+
   const now = new Date();
 
   const targetYear = now.getFullYear() - 30;
+
   const lastDay = new Date(
     targetYear,
     now.getMonth() + 1,
@@ -132,6 +150,7 @@ function updateClock() {
 
   document.getElementById("clock").textContent =
     date + " | " + time;
+
 }
 
 updateClock();
