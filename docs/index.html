@@ -125,21 +125,23 @@
       <img class="slice bottom" src="images/bottom.png" alt="">
       <img class="slice bottom-right" src="images/bottom%20right.png" alt="">
 
-      <div class="popup-content">
+<div class="popup-content" id="errorPopupContent">
 
-        <img
-          src="images/77EOMUHERACT3DSUITFUFT3BSVXVLKOC.gif"
-          alt="Loading disc"
-          style="width:65px;height:65px;object-fit:contain;"
-        >
+  <div id="loadingMessage">
+    <img
+      src="images/77EOMUHERACT3DSUITFUFT3BSVXVLKOC.gif"
+      alt="Loading disc"
+      style="width:65px;height:65px;object-fit:contain;"
+    >
+    <p>PLEASE WAIT...</p>
+  </div>
 
-        <p>Whoops! Looks like nothing is here yet! Try again soon!</p>
+  <div id="errorMessage" style="display:none;">
+    <p>Whoops! Looks like nothing is here yet! Try again soon!</p>
+    <button onclick="closeErrorPopup()">OK</button>
+  </div>
 
-        <button onclick="closeErrorPopup()">OK</button>
-
-      </div>
-
-    </div>
+</div>
 
   </div>
 
