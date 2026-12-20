@@ -73,7 +73,7 @@
 
   </div>
 
-  <!-- POPUP -->
+  <!-- WELCOME POPUP -->
   <div class="popup-overlay" id="popupOverlay">
 
     <div class="popup-window">
@@ -93,12 +93,49 @@
       <img class="slice bottom" src="images/bottom.png" alt="">
       <img class="slice bottom-right" src="images/bottom%20right.png" alt="">
 
-      <!-- POPUP CONTENT -->
       <div class="popup-content">
 
         <p>Welcome to Biotechnology, Research, Engineering, Astronomy & Discovery Company!</p>
 
         <button onclick="closePopup()">OK</button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ICON ERROR POPUP -->
+  <div class="popup-overlay" id="errorPopup" style="display:none;">
+
+    <div class="popup-window">
+
+      <!-- TOP ROW -->
+      <img class="slice top-left" src="images/top%20left.png" alt="">
+      <img class="slice top" src="images/top.png" alt="">
+      <img class="slice top-right" src="images/top%20right.png" alt="">
+
+      <!-- MIDDLE ROW -->
+      <img class="slice left" src="images/left.png" alt="">
+      <img class="slice middle" src="images/middle.png" alt="">
+      <img class="slice right" src="images/right.png" alt="">
+
+      <!-- BOTTOM ROW -->
+      <img class="slice bottom-left" src="images/bottom%20left.png" alt="">
+      <img class="slice bottom" src="images/bottom.png" alt="">
+      <img class="slice bottom-right" src="images/bottom%20right.png" alt="">
+
+      <div class="popup-content">
+
+        <img
+          src="images/77EOMUHERACT3DSUITFUFT3BSVXVLKOC.gif"
+          alt="Loading disc"
+          style="width:65px;height:65px;object-fit:contain;"
+        >
+
+        <p>Whoops! Looks like nothing is here yet! Try again soon!</p>
+
+        <button onclick="closeErrorPopup()">OK</button>
 
       </div>
 
@@ -115,6 +152,20 @@ function closePopup() {
   document.getElementById("popupOverlay").style.display = "none";
 }
 
+function closeErrorPopup() {
+  document.getElementById("errorPopup").style.display = "none";
+}
+
+function openErrorPopup() {
+  document.getElementById("errorPopup").style.display = "flex";
+}
+
+// Make desktop icons open the error popup
+document.querySelectorAll(".desktop-icon").forEach(icon => {
+  icon.addEventListener("click", openErrorPopup);
+});
+
+// CLOCK: 30 YEARS IN THE PAST
 function updateClock() {
 
   const now = new Date();
