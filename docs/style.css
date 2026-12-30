@@ -1,5 +1,7 @@
 
-/* GENERAL */
+/* =================================
+   GENERAL
+================================= */
 
 * {
   box-sizing: border-box;
@@ -22,7 +24,10 @@ body {
   justify-content: center;
 }
 
-/* COMPUTER */
+
+/* =================================
+   COMPUTER
+================================= */
 
 .computer {
   position: relative;
@@ -47,7 +52,10 @@ body {
     inset 0 0 12px black;
 }
 
-/* DESKTOP */
+
+/* =================================
+   DESKTOP
+================================= */
 
 .desktop {
   position: relative;
@@ -71,7 +79,10 @@ body {
   overflow: hidden;
 }
 
-/* DESKTOP ICONS */
+
+/* =================================
+   DESKTOP ICONS
+================================= */
 
 .desktop-icon {
   width: 85px;
@@ -110,7 +121,10 @@ body {
   outline: 1px dotted white;
 }
 
-/* TASKBAR */
+
+/* =================================
+   TASKBAR
+================================= */
 
 .taskbar {
   height: 38px;
@@ -137,6 +151,13 @@ body {
   cursor: pointer;
 }
 
+.start-button img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  vertical-align: middle;
+}
+
 .clock {
   background: #c0c0c0;
   border: 2px inset white;
@@ -145,7 +166,10 @@ body {
   font-size: 12px;
 }
 
-/* CRT EFFECT */
+
+/* =================================
+   CRT EFFECT
+================================= */
 
 .computer::after {
   content: "";
@@ -188,7 +212,9 @@ body {
 }
 
 
-/* POPUP BACKGROUND */
+/* =================================
+   POPUP OVERLAY
+================================= */
 
 .popup-overlay {
   position: absolute;
@@ -203,13 +229,19 @@ body {
   background: rgba(0, 0, 0, 0.35);
 }
 
-/* POPUP WINDOW */
+
+/* =================================
+   POPUP WINDOW
+================================= */
 
 .popup-window {
   position: relative;
 
   width: 360px;
   height: 190px;
+
+  max-width: calc(100% - 24px);
+  max-height: calc(100% - 24px);
 
   display: flex;
   flex-direction: column;
@@ -218,13 +250,20 @@ body {
 
   border: 3px outset white;
 
-  box-shadow: 2px 2px 5px rgba(0,0,0,.5);
+  box-shadow:
+    2px 2px 5px rgba(0,0,0,.5);
+
+  overflow: hidden;
 }
 
-/* TITLE BAR */
+
+/* =================================
+   BLUE TITLE BAR
+================================= */
 
 .popup-titlebar {
   height: 27px;
+  min-height: 27px;
   flex-shrink: 0;
 
   background: #000080;
@@ -244,6 +283,7 @@ body {
   user-select: none;
 }
 
+
 /* TITLE BAR ICON */
 
 .popup-titlebar img {
@@ -253,17 +293,26 @@ body {
   object-fit: contain;
 }
 
-/* WINDOW TITLE */
+
+/* TITLE TEXT */
 
 .popup-title {
   flex: 1;
+
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
-/* WINDOW CONTROL BUTTONS */
+
+/* =================================
+   TITLE BAR BUTTONS
+================================= */
 
 .popup-controls {
   display: flex;
   gap: 3px;
+  flex-shrink: 0;
 }
 
 .popup-controls button {
@@ -294,10 +343,14 @@ body {
   border-style: inset;
 }
 
-/* POPUP CONTENT */
+
+/* =================================
+   POPUP CONTENT
+================================= */
 
 .popup-content {
   flex: 1;
+  min-height: 0;
 
   display: flex;
   flex-direction: column;
@@ -315,16 +368,20 @@ body {
   font-size: 14px;
   font-weight: bold;
 
-  text-shadow: none;
+  text-align: center;
 }
 
 .popup-content p {
   margin: 0;
+
   color: black;
-  text-align: center;
+  text-shadow: none;
 }
 
-/* OK BUTTON */
+
+/* =================================
+   POPUP OK BUTTON
+================================= */
 
 .popup-content button {
   color: black;
@@ -340,4 +397,63 @@ body {
 
 .popup-content button:active {
   border-style: inset;
+}
+
+
+/* =================================
+   LOADING MESSAGE
+================================= */
+
+#loadingMessage {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+}
+
+
+/* =================================
+   MAXIMIZED WINDOW
+================================= */
+
+.popup-window.is-maximized {
+  position: absolute;
+
+  inset: 8px;
+
+  width: auto;
+  height: auto;
+
+  max-width: none;
+  max-height: none;
+}
+
+
+/* =================================
+   MINIMIZED WINDOW
+================================= */
+
+.popup-window.is-minimized {
+  height: 27px;
+  min-height: 27px;
+}
+
+.popup-window.is-minimized .popup-content {
+  display: none;
+}
+
+
+/* =================================
+   SMALL SCREEN SUPPORT
+================================= */
+
+@media (max-width: 400px) {
+
+  .popup-window {
+    width: calc(100% - 24px);
+  }
+
 }
