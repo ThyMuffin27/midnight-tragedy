@@ -187,6 +187,7 @@ body {
     inset 0 0 8px rgba(255,255,255,.25);
 }
 
+
 /* POPUP BACKGROUND */
 
 .popup-overlay {
@@ -202,7 +203,7 @@ body {
   background: rgba(0, 0, 0, 0.35);
 }
 
-/* POPUP FRAME */
+/* POPUP WINDOW */
 
 .popup-window {
   position: relative;
@@ -210,77 +211,93 @@ body {
   width: 360px;
   height: 190px;
 
-  display: grid;
+  display: flex;
+  flex-direction: column;
 
-  grid-template-columns: 32px minmax(0, 1fr) 32px;
-  grid-template-rows: 32px minmax(0, 1fr) 32px;
+  background: #c0c0c0;
 
-  image-rendering: pixelated;
+  border: 3px outset white;
+
+  box-shadow: 2px 2px 5px rgba(0,0,0,.5);
 }
 
-/* POPUP IMAGES */
+/* TITLE BAR */
 
-.slice {
-  display: block;
+.popup-titlebar {
+  height: 27px;
+  flex-shrink: 0;
 
-  width: 100%;
-  height: 100%;
+  background: #000080;
+  color: white;
 
-  min-width: 0;
-  min-height: 0;
+  display: flex;
+  align-items: center;
 
-  image-rendering: pixelated;
+  padding: 3px 4px;
+  gap: 5px;
+
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  font-weight: bold;
+
+  cursor: move;
+  user-select: none;
 }
 
-/* TOP */
+/* TITLE BAR ICON */
 
-.top-left {
-  grid-area: 1 / 1;
+.popup-titlebar img {
+  width: 18px;
+  height: 18px;
+
+  object-fit: contain;
 }
 
-.top {
-  grid-area: 1 / 2;
+/* WINDOW TITLE */
+
+.popup-title {
+  flex: 1;
 }
 
-.top-right {
-  grid-area: 1 / 3;
+/* WINDOW CONTROL BUTTONS */
+
+.popup-controls {
+  display: flex;
+  gap: 3px;
 }
 
-/* MIDDLE */
+.popup-controls button {
+  width: 20px;
+  height: 20px;
 
-.left {
-  grid-area: 2 / 1;
+  padding: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #c0c0c0;
+
+  border: 2px outset white;
+
+  color: black;
+
+  font-family: "Courier New", monospace;
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 1;
+
+  cursor: pointer;
 }
 
-.middle {
-  grid-area: 2 / 2;
-}
-
-.right {
-  grid-area: 2 / 3;
-}
-
-/* BOTTOM */
-
-.bottom-left {
-  grid-area: 3 / 1;
-}
-
-.bottom {
-  grid-area: 3 / 2;
-}
-
-.bottom-right {
-  grid-area: 3 / 3;
+.popup-controls button:active {
+  border-style: inset;
 }
 
 /* POPUP CONTENT */
 
 .popup-content {
-  position: absolute;
-  inset: 32px;
-
-  z-index: 2;
+  flex: 1;
 
   display: flex;
   flex-direction: column;
@@ -290,19 +307,24 @@ body {
 
   gap: 15px;
 
-  color: white;
+  padding: 12px;
+
+  color: black;
 
   font-family: Arial, sans-serif;
-  font-size: 16px;
+  font-size: 14px;
   font-weight: bold;
 
-  text-shadow: 1px 1px black;
+  text-shadow: none;
 }
 
 .popup-content p {
   margin: 0;
-  color: white;
+  color: black;
+  text-align: center;
 }
+
+/* OK BUTTON */
 
 .popup-content button {
   color: black;
@@ -314,4 +336,8 @@ body {
 
   font-size: 12px;
   cursor: pointer;
+}
+
+.popup-content button:active {
+  border-style: inset;
 }
