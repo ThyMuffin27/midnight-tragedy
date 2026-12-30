@@ -164,11 +164,11 @@
 }
 
 /* =================================
-   STARTUP VIDEO
+   STARTUP SCREEN
 ================================= */
 
 #startupScreen {
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: 10000;
   display: flex;
@@ -176,13 +176,22 @@
   justify-content: center;
   flex-direction: column;
   gap: 14px;
+  overflow: hidden;
   background: #000;
   color: #fff;
   font-family: Arial, sans-serif;
 }
 
+#startupPrompt {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
 #startupVideo {
   display: none;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -204,6 +213,7 @@
 
 #startupControls {
   position: absolute;
+  z-index: 2;
   bottom: 24px;
   display: flex;
   gap: 10px;
@@ -304,35 +314,37 @@
 
 <body>
 
-<!-- STARTUP SCREEN -->
+<main class="computer" id="computer">
 
-<div id="startupScreen">
+  <!-- STARTUP SCREEN -->
 
-  <div id="startupPrompt">
-    B.R.E.A.D. Co. Computer System
+  <div id="startupScreen">
+
+    <div id="startupPrompt">
+      B.R.E.A.D. Co. Computer System
+    </div>
+
+    <video id="startupVideo" playsinline preload="auto">
+      <source src="images/startup.mp4" type="video/mp4">
+      Your browser does not support HTML video.
+    </video>
+
+    <div id="startupControls">
+
+      <button type="button" id="powerOnButton"
+        onclick="startComputer()">
+        POWER ON
+      </button>
+
+      <button type="button" id="skipStartupButton"
+        onclick="finishStartup()">
+        SKIP
+      </button>
+
+    </div>
+
   </div>
 
-  <video id="startupVideo" playsinline preload="auto">
-    <source src="images/startup.mp4" type="video/mp4">
-    Your browser does not support HTML video.
-  </video>
-
-  <div id="startupControls">
-    <button type="button" id="powerOnButton"
-      onclick="startComputer()">
-      POWER ON
-    </button>
-
-    <button type="button" id="skipStartupButton"
-      onclick="finishStartup()">
-      SKIP
-    </button>
-  </div>
-
-</div>
-
-
-<main class="computer" id="computer" style="display:none;">
 
   <!-- DESKTOP -->
 
@@ -616,7 +628,6 @@ function finishStartup() {
   video.pause();
 
   document.getElementById("startupScreen").style.display = "none";
-  document.getElementById("computer").style.display = "block";
   document.getElementById("loginScreen").style.display = "flex";
 
   document.getElementById("username").focus();
