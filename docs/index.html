@@ -16,118 +16,79 @@
    WINDOWS 95 POPUP SYSTEM
 ================================= */
 
-/* POPUP OVERLAY */
-
 .popup-overlay {
   position: absolute;
   inset: 0;
-
   z-index: 20;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   background: rgba(0, 0, 0, 0.35);
 }
 
-/* WINDOW FRAME */
-
 .popup-window {
   position: relative;
-
   width: 360px;
   height: 190px;
-
   max-width: calc(100% - 24px);
   max-height: calc(100% - 24px);
-
   display: flex;
   flex-direction: column;
-
   background: #c0c0c0;
-
   border: 3px outset #ffffff;
-
   box-shadow: 2px 2px 5px rgba(0,0,0,.5);
-
   overflow: hidden;
 }
-
-/* TITLE BAR */
 
 .popup-titlebar {
   height: 27px;
   min-height: 27px;
-
   flex-shrink: 0;
-
   background: #000080;
   color: white;
-
   display: flex;
   align-items: center;
-
   padding: 3px 4px;
   gap: 5px;
-
   font-family: Arial, sans-serif;
   font-size: 13px;
   font-weight: bold;
-
   cursor: move;
   user-select: none;
 }
 
-/* TITLE ICON */
-
 .popup-titlebar img {
   width: 18px;
   height: 18px;
-
   object-fit: contain;
 }
 
-/* TITLE TEXT */
-
 .popup-title {
   flex: 1;
-
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-
-/* WINDOW BUTTONS */
 
 .popup-controls {
   display: flex;
   gap: 3px;
 }
 
-/* BEVELED BUTTONS */
-
 .popup-controls button {
   width: 20px;
   height: 20px;
-
   padding: 0;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   background: #c0c0c0;
-
   border: 2px outset white;
-
   color: black;
-
   font-family: "Courier New", monospace;
   font-size: 14px;
   font-weight: bold;
   line-height: 1;
-
   cursor: pointer;
 }
 
@@ -135,50 +96,34 @@
   border-style: inset;
 }
 
-/* POPUP BODY */
-
 .popup-content {
   flex: 1;
   min-height: 0;
-
   display: flex;
   flex-direction: column;
-
   align-items: center;
   justify-content: center;
-
   gap: 15px;
-
   padding: 12px;
-
   color: black;
-
   font-family: Arial, sans-serif;
   font-size: 14px;
   font-weight: bold;
-
   text-align: center;
 }
 
 .popup-content p {
   margin: 0;
-
   color: black;
   text-shadow: none;
 }
 
-/* OK BUTTON */
-
 .popup-content button {
   color: black;
   background: #c0c0c0;
-
   border: 2px outset white;
-
   padding: 5px 22px;
-
   font-size: 12px;
-
   cursor: pointer;
 }
 
@@ -186,33 +131,22 @@
   border-style: inset;
 }
 
-/* LOADING DISC */
-
 #loadingMessage {
   display: flex;
   flex-direction: column;
-
   align-items: center;
   justify-content: center;
-
   gap: 8px;
 }
 
-/* MAXIMIZED WINDOW */
-
 .popup-window.is-maximized {
   position: absolute;
-
   inset: 8px;
-
   width: auto;
   height: auto;
-
   max-width: none;
   max-height: none;
 }
-
-/* MINIMIZED WINDOW */
 
 .popup-window.is-minimized {
   height: 27px;
@@ -223,12 +157,146 @@
   display: none;
 }
 
-/* SMALL SCREENS */
-
 @media (max-width: 400px) {
   .popup-window {
     width: calc(100% - 24px);
   }
+}
+
+/* =================================
+   STARTUP VIDEO
+================================= */
+
+#startupScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 14px;
+  background: #000;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+#startupVideo {
+  display: none;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+#startupScreen button {
+  padding: 8px 24px;
+  color: #000;
+  background: #c0c0c0;
+  border: 2px outset #fff;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#startupScreen button:active {
+  border-style: inset;
+}
+
+#startupControls {
+  position: absolute;
+  bottom: 24px;
+  display: flex;
+  gap: 10px;
+}
+
+/* =================================
+   WINDOWS 95 LOGIN
+================================= */
+
+#loginScreen {
+  position: absolute;
+  inset: 0;
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: #008080;
+  font-family: Arial, sans-serif;
+}
+
+.login-window {
+  width: 360px;
+  max-width: calc(100% - 28px);
+  padding: 3px;
+  background: #c0c0c0;
+  border: 2px outset #fff;
+  box-shadow: 2px 2px 5px rgba(0,0,0,.55);
+  color: #000;
+}
+
+.login-titlebar {
+  padding: 5px 7px;
+  background: #000080;
+  color: #fff;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.login-content {
+  padding: 14px;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+}
+
+.login-content p {
+  margin: 0 0 13px;
+  color: #000;
+  text-shadow: none;
+  font-weight: normal;
+  text-align: left;
+}
+
+.login-content label {
+  display: block;
+  margin: 10px 0 4px;
+}
+
+.login-content input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 5px;
+  border: 2px inset #fff;
+  border-radius: 0;
+  background: #fff;
+  color: #000;
+  font: 13px Arial, sans-serif;
+}
+
+.login-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.login-buttons button {
+  min-width: 72px;
+  padding: 5px 12px;
+  background: #c0c0c0;
+  color: #000;
+  border: 2px outset #fff;
+  cursor: pointer;
+}
+
+.login-buttons button:active {
+  border-style: inset;
+}
+
+#loginError {
+  min-height: 16px;
+  margin: 9px 0 0;
+  color: #8b0000;
+  font-weight: bold;
 }
 
 </style>
@@ -236,11 +304,37 @@
 
 <body>
 
-<main class="computer" id="computer">
+<!-- STARTUP SCREEN -->
 
-  <!-- =========================
-       DESKTOP
-  ========================== -->
+<div id="startupScreen">
+
+  <div id="startupPrompt">
+    B.R.E.A.D. Co. Computer System
+  </div>
+
+  <video id="startupVideo" playsinline preload="auto">
+    <source src="images/startup.mp4" type="video/mp4">
+    Your browser does not support HTML video.
+  </video>
+
+  <div id="startupControls">
+    <button type="button" id="powerOnButton"
+      onclick="startComputer()">
+      POWER ON
+    </button>
+
+    <button type="button" id="skipStartupButton"
+      onclick="finishStartup()">
+      SKIP
+    </button>
+  </div>
+
+</div>
+
+
+<main class="computer" id="computer" style="display:none;">
+
+  <!-- DESKTOP -->
 
   <div class="desktop">
 
@@ -292,9 +386,7 @@
   </div>
 
 
-  <!-- =========================
-       TASKBAR
-  ========================== -->
+  <!-- TASKBAR -->
 
   <div class="taskbar">
 
@@ -310,11 +402,69 @@
   </div>
 
 
-  <!-- =========================
-       WELCOME POPUP
-  ========================== -->
+  <!-- LOGIN SCREEN -->
 
-  <div class="popup-overlay" id="popupOverlay">
+  <div id="loginScreen"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="loginTitle">
+
+    <div class="login-window">
+
+      <div class="login-titlebar" id="loginTitle">
+        Enter Network Password
+      </div>
+
+      <div class="login-content">
+
+        <p>
+          Enter your user name and password to connect to B.R.E.A.D. Co.
+        </p>
+
+        <label for="username">User name:</label>
+
+        <input
+          id="username"
+          type="text"
+          value="Tyler1970"
+          autocomplete="off"
+          spellcheck="false"
+        >
+
+        <label for="password">Password:</label>
+
+        <input
+          id="password"
+          type="password"
+          autocomplete="off"
+        >
+
+        <p id="loginError" aria-live="polite"></p>
+
+        <div class="login-buttons">
+
+          <button type="button" onclick="login()">
+            OK
+          </button>
+
+          <button type="button" onclick="clearPassword()">
+            Cancel
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- WELCOME POPUP -->
+
+  <div class="popup-overlay"
+       id="popupOverlay"
+       style="display:none;">
 
     <div class="popup-window">
 
@@ -362,9 +512,7 @@
   </div>
 
 
-  <!-- =========================
-       ERROR POPUP
-  ========================== -->
+  <!-- ERROR POPUP -->
 
   <div class="popup-overlay"
        id="errorPopup"
@@ -434,11 +582,104 @@
 </main>
 
 
-<!-- =========================
-     JAVASCRIPT
-========================== -->
+<!-- JAVASCRIPT -->
 
 <script>
+
+/* =================================
+   STARTUP VIDEO + LOGIN
+================================= */
+
+function startComputer() {
+
+  const video = document.getElementById("startupVideo");
+  const prompt = document.getElementById("startupPrompt");
+  const controls = document.getElementById("startupControls");
+
+  prompt.style.display = "none";
+  controls.style.display = "none";
+  video.style.display = "block";
+  video.currentTime = 0;
+
+  const playAttempt = video.play();
+
+  if (playAttempt && typeof playAttempt.catch === "function") {
+    playAttempt.catch(() => finishStartup());
+  }
+
+}
+
+function finishStartup() {
+
+  const video = document.getElementById("startupVideo");
+
+  video.pause();
+
+  document.getElementById("startupScreen").style.display = "none";
+  document.getElementById("computer").style.display = "block";
+  document.getElementById("loginScreen").style.display = "flex";
+
+  document.getElementById("username").focus();
+
+}
+
+document.getElementById("startupVideo")
+  .addEventListener("ended", finishStartup);
+
+
+/* LOGIN */
+
+function login() {
+
+  const username = document.getElementById("username").value;
+  const password = document.getElementById("password").value;
+  const error = document.getElementById("loginError");
+
+  if (
+    username === "Tyler1970" &&
+    password === "Q!W@e3r4"
+  ) {
+
+    document.getElementById("loginScreen").style.display = "none";
+    document.getElementById("popupOverlay").style.display = "flex";
+
+    error.textContent = "";
+    document.getElementById("password").value = "";
+
+  } else {
+
+    error.textContent =
+      "The user name or password is incorrect.";
+
+    document.getElementById("password").value = "";
+    document.getElementById("password").focus();
+
+  }
+
+}
+
+function clearPassword() {
+
+  document.getElementById("password").value = "";
+  document.getElementById("loginError").textContent = "";
+  document.getElementById("password").focus();
+
+}
+
+document.getElementById("password").addEventListener("keydown", event => {
+
+  if (event.key === "Enter") login();
+
+});
+
+document.getElementById("username").addEventListener("keydown", event => {
+
+  if (event.key === "Enter") {
+    document.getElementById("password").focus();
+  }
+
+});
+
 
 /* =================================
    POPUP FUNCTIONS
@@ -446,15 +687,11 @@
 
 let errorTimer;
 
-/* CLOSE WELCOME */
-
 function closePopup() {
 
   document.getElementById("popupOverlay").style.display = "none";
 
 }
-
-/* CLOSE ERROR */
 
 function closeErrorPopup() {
 
@@ -464,16 +701,11 @@ function closeErrorPopup() {
 
 }
 
-/* OPEN ERROR */
-
 function openErrorPopup() {
 
   const overlay = document.getElementById("errorPopup");
-
   const loading = document.getElementById("loadingMessage");
-
   const error = document.getElementById("errorMessage");
-
   const windowElement = overlay.querySelector(".popup-window");
 
   clearTimeout(errorTimer);
@@ -488,8 +720,6 @@ function openErrorPopup() {
   error.style.display = "none";
 
   overlay.style.display = "flex";
-
-  /* Simulated loading */
 
   errorTimer = setTimeout(() => {
 
@@ -557,11 +787,9 @@ document.querySelectorAll(".popup-window").forEach(windowElement => {
 document.querySelectorAll(".popup-titlebar").forEach(titlebar => {
 
   const windowElement = titlebar.closest(".popup-window");
-
   const overlay = titlebar.closest(".popup-overlay");
 
   let dragging = false;
-
   let offsetX = 0;
   let offsetY = 0;
 
@@ -578,7 +806,6 @@ document.querySelectorAll(".popup-titlebar").forEach(titlebar => {
     }
 
     const windowRect = windowElement.getBoundingClientRect();
-
     const overlayRect = overlay.getBoundingClientRect();
 
     offsetX = event.clientX - windowRect.left;
@@ -607,9 +834,15 @@ document.querySelectorAll(".popup-titlebar").forEach(titlebar => {
     let x = event.clientX - overlayRect.left - offsetX;
     let y = event.clientY - overlayRect.top - offsetY;
 
-    x = Math.max(0, Math.min(x, overlayRect.width - windowElement.offsetWidth));
+    x = Math.max(
+      0,
+      Math.min(x, overlayRect.width - windowElement.offsetWidth)
+    );
 
-    y = Math.max(0, Math.min(y, overlayRect.height - 27));
+    y = Math.max(
+      0,
+      Math.min(y, overlayRect.height - 27)
+    );
 
     windowElement.style.left = x + "px";
     windowElement.style.top = y + "px";
@@ -621,7 +854,6 @@ document.querySelectorAll(".popup-titlebar").forEach(titlebar => {
   }
 
   titlebar.addEventListener("pointerup", stopDragging);
-
   titlebar.addEventListener("pointercancel", stopDragging);
 
 });
