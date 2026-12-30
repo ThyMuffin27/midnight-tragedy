@@ -1,18 +1,247 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>BREAD Co. Desktop</title>
+
 <link rel="stylesheet" href="style.css">
+
+<style>
+
+/* =================================
+   WINDOWS 95 POPUP SYSTEM
+================================= */
+
+/* POPUP OVERLAY */
+
+.popup-overlay {
+  position: absolute;
+  inset: 0;
+
+  z-index: 20;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(0, 0, 0, 0.35);
+}
+
+/* WINDOW FRAME */
+
+.popup-window {
+  position: relative;
+
+  width: 360px;
+  height: 190px;
+
+  max-width: calc(100% - 24px);
+  max-height: calc(100% - 24px);
+
+  display: flex;
+  flex-direction: column;
+
+  background: #c0c0c0;
+
+  border: 3px outset #ffffff;
+
+  box-shadow: 2px 2px 5px rgba(0,0,0,.5);
+
+  overflow: hidden;
+}
+
+/* TITLE BAR */
+
+.popup-titlebar {
+  height: 27px;
+  min-height: 27px;
+
+  flex-shrink: 0;
+
+  background: #000080;
+  color: white;
+
+  display: flex;
+  align-items: center;
+
+  padding: 3px 4px;
+  gap: 5px;
+
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  font-weight: bold;
+
+  cursor: move;
+  user-select: none;
+}
+
+/* TITLE ICON */
+
+.popup-titlebar img {
+  width: 18px;
+  height: 18px;
+
+  object-fit: contain;
+}
+
+/* TITLE TEXT */
+
+.popup-title {
+  flex: 1;
+
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* WINDOW BUTTONS */
+
+.popup-controls {
+  display: flex;
+  gap: 3px;
+}
+
+/* BEVELED BUTTONS */
+
+.popup-controls button {
+  width: 20px;
+  height: 20px;
+
+  padding: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #c0c0c0;
+
+  border: 2px outset white;
+
+  color: black;
+
+  font-family: "Courier New", monospace;
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 1;
+
+  cursor: pointer;
+}
+
+.popup-controls button:active {
+  border-style: inset;
+}
+
+/* POPUP BODY */
+
+.popup-content {
+  flex: 1;
+  min-height: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 15px;
+
+  padding: 12px;
+
+  color: black;
+
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  font-weight: bold;
+
+  text-align: center;
+}
+
+.popup-content p {
+  margin: 0;
+
+  color: black;
+  text-shadow: none;
+}
+
+/* OK BUTTON */
+
+.popup-content button {
+  color: black;
+  background: #c0c0c0;
+
+  border: 2px outset white;
+
+  padding: 5px 22px;
+
+  font-size: 12px;
+
+  cursor: pointer;
+}
+
+.popup-content button:active {
+  border-style: inset;
+}
+
+/* LOADING DISC */
+
+#loadingMessage {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+}
+
+/* MAXIMIZED WINDOW */
+
+.popup-window.is-maximized {
+  position: absolute;
+
+  inset: 8px;
+
+  width: auto;
+  height: auto;
+
+  max-width: none;
+  max-height: none;
+}
+
+/* MINIMIZED WINDOW */
+
+.popup-window.is-minimized {
+  height: 27px;
+  min-height: 27px;
+}
+
+.popup-window.is-minimized .popup-content {
+  display: none;
+}
+
+/* SMALL SCREENS */
+
+@media (max-width: 400px) {
+  .popup-window {
+    width: calc(100% - 24px);
+  }
+}
+
+</style>
 </head>
 
 <body>
 
 <main class="computer" id="computer">
 
-  <!-- DESKTOP -->
+  <!-- =========================
+       DESKTOP
+  ========================== -->
+
   <div class="desktop">
 
     <button class="desktop-icon">
@@ -62,44 +291,69 @@
 
   </div>
 
-  <!-- TASKBAR -->
+
+  <!-- =========================
+       TASKBAR
+  ========================== -->
+
   <div class="taskbar">
 
-<button class="start-button">
-  <img src="docs/images/win95.png">
-  <strong>Start</strong>
-</button>
+    <button class="start-button">
+      <img src="docs/images/win95.png" alt="">
+      <strong>Start</strong>
+    </button>
 
-
-    <div class="clock" id="clock">Loading...</div>
+    <div class="clock" id="clock">
+      Loading...
+    </div>
 
   </div>
 
-  <!-- WELCOME POPUP -->
+
+  <!-- =========================
+       WELCOME POPUP
+  ========================== -->
+
   <div class="popup-overlay" id="popupOverlay">
 
     <div class="popup-window">
 
-      <!-- TOP ROW -->
-      <img class="slice top-left" src="images/top%20left.png" alt="">
-      <img class="slice top" src="images/top.png" alt="">
-      <img class="slice top-right" src="images/top%20right.png" alt="">
+      <div class="popup-titlebar">
 
-      <!-- MIDDLE ROW -->
-      <img class="slice left" src="images/left.png" alt="">
-      <img class="slice middle" src="images/middle.png" alt="">
-      <img class="slice right" src="images/right.png" alt="">
+        <img src="images/my-computer.gif" alt="">
 
-      <!-- BOTTOM ROW -->
-      <img class="slice bottom-left" src="images/bottom%20left.png" alt="">
-      <img class="slice bottom" src="images/bottom.png" alt="">
-      <img class="slice bottom-right" src="images/bottom%20right.png" alt="">
+        <span class="popup-title">
+          BREAD Co. - Welcome
+        </span>
+
+        <div class="popup-controls">
+
+          <button type="button"
+            data-action="minimize"
+            aria-label="Minimize">_</button>
+
+          <button type="button"
+            data-action="maximize"
+            aria-label="Maximize">□</button>
+
+          <button type="button"
+            data-action="close"
+            aria-label="Close">X</button>
+
+        </div>
+
+      </div>
 
       <div class="popup-content">
 
-        <p>Welcome to Biotechnology, Research, Engineering, Astronomy & Discovery Company!</p>
+        <p>
+          Welcome to Biotechnology, Research,
+          Engineering, Astronomy & Discovery Company!
+        </p>
 
-        <button onclick="closePopup()">OK</button>
+        <button type="button" onclick="closePopup()">
+          OK
+        </button>
 
       </div>
 
@@ -107,69 +361,287 @@
 
   </div>
 
-  <!-- ICON ERROR POPUP -->
-  <div class="popup-overlay" id="errorPopup" style="display:none;">
+
+  <!-- =========================
+       ERROR POPUP
+  ========================== -->
+
+  <div class="popup-overlay"
+       id="errorPopup"
+       style="display:none;">
 
     <div class="popup-window">
 
-      <!-- TOP ROW -->
-      <img class="slice top-left" src="images/top%20left.png" alt="">
-      <img class="slice top" src="images/top.png" alt="">
-      <img class="slice top-right" src="images/top%20right.png" alt="">
+      <div class="popup-titlebar">
 
-      <!-- MIDDLE ROW -->
-      <img class="slice left" src="images/left.png" alt="">
-      <img class="slice middle" src="images/middle.png" alt="">
-      <img class="slice right" src="images/right.png" alt="">
+        <img src="images/my-computer.gif" alt="">
 
-      <!-- BOTTOM ROW -->
-      <img class="slice bottom-left" src="images/bottom%20left.png" alt="">
-      <img class="slice bottom" src="images/bottom.png" alt="">
-      <img class="slice bottom-right" src="images/bottom%20right.png" alt="">
+        <span class="popup-title">
+          BREAD Co. - System Message
+        </span>
 
-<div class="popup-content" id="errorPopupContent">
+        <div class="popup-controls">
 
-  <div id="loadingMessage">
-    <img
-      src="images/77EOMUHERACT3DSUITFUFT3BSVXVLKOC.gif"
-      alt="Loading disc"
-      style="width:65px;height:65px;object-fit:contain;"
-    >
-    <p>PLEASE WAIT...</p>
-  </div>
+          <button type="button"
+            data-action="minimize"
+            aria-label="Minimize">_</button>
 
-  <div id="errorMessage" style="display:none;">
-    <p>Whoops! Looks like nothing is here yet! Try again soon!</p>
-    <button onclick="closeErrorPopup()">OK</button>
-  </div>
+          <button type="button"
+            data-action="maximize"
+            aria-label="Maximize">□</button>
 
-</div>
+          <button type="button"
+            data-action="close"
+            aria-label="Close">X</button>
+
+        </div>
+
+      </div>
+
+      <div class="popup-content" id="errorPopupContent">
+
+        <div id="loadingMessage">
+
+          <img
+            src="images/77EOMUHERACT3DSUITFUFT3BSVXVLKOC.gif"
+            alt="Loading disc"
+            style="width:65px;height:65px;object-fit:contain;"
+          >
+
+          <p>PLEASE WAIT...</p>
+
+        </div>
+
+        <div id="errorMessage" style="display:none;">
+
+          <p>
+            Whoops! Looks like nothing is here yet!
+            Try again soon!
+          </p>
+
+          <button type="button" onclick="closeErrorPopup()">
+            OK
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
 
   </div>
 
 </main>
 
-<!-- JAVASCRIPT -->
+
+<!-- =========================
+     JAVASCRIPT
+========================== -->
+
 <script>
 
+/* =================================
+   POPUP FUNCTIONS
+================================= */
+
+let errorTimer;
+
+/* CLOSE WELCOME */
+
 function closePopup() {
+
   document.getElementById("popupOverlay").style.display = "none";
+
 }
+
+/* CLOSE ERROR */
 
 function closeErrorPopup() {
+
+  clearTimeout(errorTimer);
+
   document.getElementById("errorPopup").style.display = "none";
+
 }
+
+/* OPEN ERROR */
 
 function openErrorPopup() {
-  document.getElementById("errorPopup").style.display = "flex";
+
+  const overlay = document.getElementById("errorPopup");
+
+  const loading = document.getElementById("loadingMessage");
+
+  const error = document.getElementById("errorMessage");
+
+  const windowElement = overlay.querySelector(".popup-window");
+
+  clearTimeout(errorTimer);
+
+  windowElement.classList.remove("is-maximized", "is-minimized");
+
+  windowElement.style.position = "";
+  windowElement.style.left = "";
+  windowElement.style.top = "";
+
+  loading.style.display = "flex";
+  error.style.display = "none";
+
+  overlay.style.display = "flex";
+
+  /* Simulated loading */
+
+  errorTimer = setTimeout(() => {
+
+    loading.style.display = "none";
+    error.style.display = "flex";
+
+  }, 1600);
+
 }
 
-// Make desktop icons open the error popup
-document.querySelectorAll(".desktop-icon").forEach(icon => {
-  icon.addEventListener("click", openErrorPopup);
+
+/* =================================
+   WINDOW CONTROL BUTTONS
+================================= */
+
+document.querySelectorAll(".popup-window").forEach(windowElement => {
+
+  const overlay = windowElement.closest(".popup-overlay");
+
+  windowElement.querySelectorAll("[data-action]").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+      const action = button.dataset.action;
+
+      if (action === "close") {
+
+        if (overlay.id === "popupOverlay") {
+          closePopup();
+        } else {
+          closeErrorPopup();
+        }
+
+      }
+
+      if (action === "minimize") {
+
+        windowElement.classList.toggle("is-minimized");
+
+      }
+
+      if (action === "maximize") {
+
+        windowElement.classList.remove("is-minimized");
+
+        windowElement.classList.toggle("is-maximized");
+
+        windowElement.style.position = "";
+        windowElement.style.left = "";
+        windowElement.style.top = "";
+
+      }
+
+    });
+
+  });
+
 });
 
-// CLOCK: 30 YEARS IN THE PAST
+
+/* =================================
+   DRAGGABLE WINDOWS
+================================= */
+
+document.querySelectorAll(".popup-titlebar").forEach(titlebar => {
+
+  const windowElement = titlebar.closest(".popup-window");
+
+  const overlay = titlebar.closest(".popup-overlay");
+
+  let dragging = false;
+
+  let offsetX = 0;
+  let offsetY = 0;
+
+  titlebar.addEventListener("pointerdown", event => {
+
+    if (event.target.closest("button")) return;
+
+    if (windowElement.classList.contains("is-maximized")) return;
+
+    if (event.button !== 0) return;
+
+    if (windowElement.classList.contains("is-minimized")) {
+      windowElement.classList.remove("is-minimized");
+    }
+
+    const windowRect = windowElement.getBoundingClientRect();
+
+    const overlayRect = overlay.getBoundingClientRect();
+
+    offsetX = event.clientX - windowRect.left;
+    offsetY = event.clientY - windowRect.top;
+
+    windowElement.style.position = "absolute";
+
+    windowElement.style.left =
+      (windowRect.left - overlayRect.left) + "px";
+
+    windowElement.style.top =
+      (windowRect.top - overlayRect.top) + "px";
+
+    dragging = true;
+
+    titlebar.setPointerCapture(event.pointerId);
+
+  });
+
+  titlebar.addEventListener("pointermove", event => {
+
+    if (!dragging) return;
+
+    const overlayRect = overlay.getBoundingClientRect();
+
+    let x = event.clientX - overlayRect.left - offsetX;
+    let y = event.clientY - overlayRect.top - offsetY;
+
+    x = Math.max(0, Math.min(x, overlayRect.width - windowElement.offsetWidth));
+
+    y = Math.max(0, Math.min(y, overlayRect.height - 27));
+
+    windowElement.style.left = x + "px";
+    windowElement.style.top = y + "px";
+
+  });
+
+  function stopDragging() {
+    dragging = false;
+  }
+
+  titlebar.addEventListener("pointerup", stopDragging);
+
+  titlebar.addEventListener("pointercancel", stopDragging);
+
+});
+
+
+/* =================================
+   DESKTOP ICONS
+================================= */
+
+document.querySelectorAll(".desktop-icon").forEach(icon => {
+
+  icon.addEventListener("click", openErrorPopup);
+
+});
+
+
+/* =================================
+   CLOCK: 30 YEARS IN THE PAST
+================================= */
+
 function updateClock() {
 
   const now = new Date();
@@ -192,15 +664,19 @@ function updateClock() {
   );
 
   const date = past.toLocaleDateString("en-US", {
+
     weekday: "long",
     month: "long",
     day: "numeric",
     year: "numeric"
+
   });
 
   const time = past.toLocaleTimeString("en-US", {
+
     hour: "numeric",
     minute: "2-digit"
+
   });
 
   document.getElementById("clock").textContent =
@@ -209,6 +685,7 @@ function updateClock() {
 }
 
 updateClock();
+
 setInterval(updateClock, 1000);
 
 </script>
